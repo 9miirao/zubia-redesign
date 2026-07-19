@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Elite Banner — Zubia Hassan (Redesign Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --peach-1:#F7E1D4;
+    --peach-2:#F0D0BC;
+    --dark-1:#241B15;
+    --dark-2:#2E2116;
+    --cream:#F8F1E7;
+    --ink:#2B2019;
+    --ink-soft:#6B5A4C;
+    --tan:#E7C3A4;
+    --tan-dark:#C99B72;
+    --line:rgba(43,32,25,0.14);
+    --line-dark:rgba(248,241,231,0.14);
+    --shadow-warm:0 20px 40px -20px rgba(120,74,38,0.28);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Outfit', sans-serif;
+    background:var(--peach-1);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999; opacity:.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; letter-spacing:-.01em;}
+  section{position:relative;}
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .ticker{
+    background:var(--dark-1); color:var(--cream); overflow:hidden; white-space:nowrap;
+    padding:9px 0; font-size:12.5px; letter-spacing:.04em; border-bottom:1px solid var(--line-dark);
+  }
+  .ticker-track{display:inline-flex; animation:scroll-left 26s linear infinite;}
+  .ticker-track span{padding:0 28px; opacity:.85;}
+  .ticker-track span::after{content:'·'; margin-left:28px; opacity:.5;}
+  @keyframes scroll-left{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  header{
+    position:sticky; top:0; z-index:100; padding:16px 0; transition:padding .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled{padding:10px 0;}
+  .navbar{
+    background:rgba(255,255,255,.55); backdrop-filter:blur(14px); border:1px solid var(--line);
+    border-radius:100px; padding:10px 12px 10px 22px; display:flex; align-items:center; justify-content:space-between;
+    transition:box-shadow .3s ease, background .3s ease;
+  }
+  header.scrolled .navbar{box-shadow:var(--shadow-warm); background:rgba(255,255,255,.78);}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; line-height:1.1;}
+  .brand svg{width:22px; height:22px;}
+  .navlinks{display:flex; gap:34px; list-style:none;}
+  .navlinks a{color:var(--ink); text-decoration:none; font-size:13.5px; font-weight:500; letter-spacing:.03em; position:relative;}
+  .navlinks a::after{content:''; position:absolute; left:0; bottom:-4px; width:0; height:1.5px; background:var(--ink); transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    display:flex; align-items:center; gap:14px;
+  }
+  .btn-dark{
+    background:var(--dark-1); color:var(--cream); font-size:13px; font-weight:500;
+    padding:11px 18px; border-radius:100px; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-dark .arrow{
+    width:26px; height:26px; border-radius:50%; background:var(--tan); color:var(--dark-1);
+    display:flex; align-items:center; justify-content:center; font-size:13px; transition:transform .3s ease;
+  }
+  .btn-dark:hover{transform:translateY(-2px); box-shadow:0 14px 26px -10px rgba(36,27,21,.5);}
+  .btn-dark:hover .arrow{transform:rotate(45deg);}
+
+  .hero{padding:96px 0 64px; text-align:center;}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; background:var(--dark-1); color:var(--cream);
+    font-size:12.5px; font-weight:500; padding:8px 16px; border-radius:100px; margin-bottom:26px;
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--tan); animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+  h1.hero-h{
+    font-size:clamp(38px, 5.6vw, 68px); font-weight:600; line-height:1.05; max-width:920px; margin:0 auto 22px;
+    text-wrap:balance;
+  }
+  h1.hero-h em{
+    font-style:italic; font-weight:500; text-decoration:underline; text-decoration-color:var(--tan-dark);
+    text-decoration-thickness:3px; text-underline-offset:6px;
+  }
+  .hero-sub{font-size:17px; color:var(--ink-soft); max-width:460px; margin:0 auto 40px;}
+
+  .avatarstack{display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:36px; flex-wrap:wrap;}
+  .avatars{display:flex;}
+  .avatars .av{
+    width:38px; height:38px; border-radius:50%; border:3px solid var(--peach-1); margin-left:-10px;
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; color:#fff;
+  }
+  .avatars .av:first-child{margin-left:0;}
+  .av1{background:#D9748C;} .av2{background:#7C9473;} .av3{background:#3D3A36;} .av4{background:#C08A5C;}
+  .stat-line{font-size:13.5px; color:var(--ink-soft); display:flex; gap:18px; flex-wrap:wrap; justify-content:center;}
+  .stat-line b{color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  .hero-cta-row{display:flex; flex-direction:column; align-items:center; gap:22px;}
+  .checks{display:flex; gap:24px; flex-wrap:wrap; justify-content:center; font-size:13px; color:var(--ink-soft);}
+  .checks span{display:flex; align-items:center; gap:8px;}
+  .checkicon{
+    width:18px; height:18px; border-radius:50%; background:var(--dark-1); color:var(--tan);
+    display:flex; align-items:center; justify-content:center; font-size:10px; flex:none;
+  }
+
+  .valueprops{padding:80px 0; background:var(--peach-2);}
+  .section-head{text-align:center; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.2vw,40px); font-weight:600;}
+  .section-head p{color:var(--ink-soft); font-size:15.5px; margin-top:10px;}
+  .vp-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  .vp-card{
+    background:rgba(255,255,255,.4); border:1px solid var(--line); border-radius:20px; padding:28px 24px;
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .vp-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-warm); background:rgba(255,255,255,.7);}
+  .vp-icon{
+    width:46px; height:46px; border-radius:14px; background:var(--dark-1); color:var(--tan);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .vp-card h3{font-size:17px; font-weight:600; margin-bottom:8px; font-family:'Outfit', sans-serif;}
+  .vp-card p{font-size:13.5px; color:var(--ink-soft); line-height:1.55;}
+
+  .pricing{padding:88px 0;}
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:stretch;}
+  .price-card{
+    border-radius:22px; padding:32px 28px; display:flex; flex-direction:column;
+    background:rgba(255,255,255,.35); border:1px solid var(--line);
+    transition:transform .3s ease;
+  }
+  .price-card:hover{transform:translateY(-6px);}
+  .price-card.featured{
+    background:var(--dark-1); color:var(--cream); position:relative; overflow:visible;
+    transform:scale(1.045); box-shadow:0 30px 60px -24px rgba(36,27,21,.55), 0 0 0 1px rgba(231,195,164,.35);
+  }
+  .price-card.featured::before{
+    content:''; position:absolute; inset:-2px; border-radius:22px; padding:2px;
+    background:conic-gradient(transparent 0deg, var(--tan) 40deg, transparent 100deg, transparent 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:rot 5s linear infinite; transform-origin:center;
+  }
+  @keyframes rot{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+  }
+  .price-card .amount{font-family:'Fraunces', serif; font-size:38px; font-weight:600; font-variant-numeric:tabular-nums; margin-bottom:6px;}
+  .price-card .tier{font-size:16px; font-weight:600; margin-bottom:22px;}
+  .price-card ul{list-style:none; margin-bottom:28px; flex:1;}
+  .price-card li{display:flex; align-items:center; gap:10px; font-size:13.5px; padding:7px 0;}
+  .price-card .check{
+    width:18px; height:18px; border-radius:50%; background:var(--dark-1); color:var(--tan);
+    display:flex; align-items:center; justify-content:center; font-size:10px; flex:none;
+  }
+  .price-card.featured .check{background:var(--tan); color:var(--dark-1);}
+  .price-btn{
+    text-align:center; padding:13px; border-radius:100px; font-size:13.5px; font-weight:500;
+    background:var(--dark-1); color:var(--cream); text-decoration:none; display:flex; align-items:center;
+    justify-content:center; gap:10px; transition:transform .25s ease;
+  }
+  .price-btn:hover{transform:translateY(-2px);}
+  .price-card.featured .price-btn{background:var(--cream); color:var(--dark-1);}
+  .price-btn .arrow{
+    width:22px; height:22px; border-radius:50%; background:var(--tan); color:var(--dark-1);
+    display:flex; align-items:center; justify-content:center; font-size:11px;
+  }
+
+  .testimonials{padding:88px 0; background:var(--peach-2);}
+  .tst-columns{columns:2; column-gap:20px;}
+  .tst-card{
+    background:#fff; border-radius:18px; padding:22px 22px 20px; margin-bottom:20px; break-inside:avoid;
+    border:1px solid rgba(43,32,25,.08); transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .tst-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(120,74,38,.4);}
+  .tst-top{display:flex; gap:12px; margin-bottom:12px;}
+  .tst-av{
+    width:40px; height:40px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:600; color:#fff;
+  }
+  .tst-name{font-size:13.5px; font-weight:600;}
+  .tst-role{font-size:11.5px; color:var(--ink-soft); line-height:1.4; margin-top:2px;}
+  .tst-date{font-size:10.5px; color:#a6998c; margin-top:4px;}
+  .tst-quote{font-size:13.5px; color:var(--ink); line-height:1.6;}
+
+  .portfolio{padding:80px 0 90px; background:var(--dark-1); color:var(--cream); overflow:hidden;}
+  .portfolio .section-head p{color:#b8a998;}
+  .portfolio .section-head h2{color:var(--cream);}
+  .marquee{display:flex; gap:18px; width:max-content; animation:mq 34s linear infinite;}
+  .marquee:hover{animation-play-state:paused;}
+  @keyframes mq{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .p-card{
+    width:280px; height:160px; border-radius:16px; flex:none; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:18px; border:1px solid var(--line-dark);
+  }
+  .p-card .k{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; opacity:.75; margin-bottom:6px;}
+  .p-card .t{font-family:'Fraunces', serif; font-size:18px; font-weight:600; line-height:1.15;}
+
+  .faq{padding:90px 0;}
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; align-items:center; justify-content:space-between; padding:22px 4px; cursor:pointer;
+    font-size:16px; font-weight:500; background:none; border:none; width:100%; text-align:left; color:var(--ink);
+    font-family:'Outfit', sans-serif;
+  }
+  .faq-plus{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--ink); display:flex; align-items:center;
+    justify-content:center; flex:none; transition:transform .35s ease, background .3s ease;
+  }
+  .faq-item.open .faq-plus{transform:rotate(135deg); background:var(--dark-1); border-color:var(--dark-1); color:var(--cream);}
+  .faq-a-wrap{display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s ease;}
+  .faq-item.open .faq-a-wrap{grid-template-rows:1fr;}
+  .faq-a-inner{overflow:hidden;}
+  .faq-a{font-size:14px; color:var(--ink-soft); padding:0 30px 22px 4px; line-height:1.6;}
+
+  .leadmagnet{background:var(--dark-1); color:var(--cream); padding:74px 0; text-align:center;}
+  .leadmagnet h2{font-size:clamp(24px,3vw,34px); font-weight:600; max-width:640px; margin:0 auto 12px; text-wrap:balance;}
+  .leadmagnet p{color:#b8a998; font-size:14.5px; margin-bottom:30px;}
+  .lm-form{display:flex; max-width:440px; margin:0 auto; gap:0; border-radius:100px; overflow:hidden; border:1px solid var(--line-dark);}
+  .lm-form input{
+    flex:1; border:none; padding:15px 20px; font-size:14px; font-family:'Outfit', sans-serif; outline:none; background:var(--cream); color:var(--ink);
+  }
+  .lm-form button{
+    border:none; background:var(--tan); color:var(--dark-1); font-weight:600; font-size:12.5px; letter-spacing:.03em;
+    padding:0 24px; cursor:pointer; transition:background .25s ease;
+  }
+  .lm-form button:hover{background:#f0d3ba;}
+  .lm-msg{font-size:12.5px; margin-top:12px; min-height:16px; color:var(--tan);}
+
+  footer{background:var(--dark-1); color:#a6998c; padding:26px 0 34px; border-top:1px solid var(--line-dark);}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .footer-links{display:flex; gap:26px; list-style:none;}
+  .footer-links a{color:#a6998c; text-decoration:none; font-size:13px;}
+  .footer-links a:hover{color:var(--cream);}
+  .footer-bottom{text-align:center; font-size:12px; margin-top:20px; opacity:.7;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .vp-grid{grid-template-columns:1fr 1fr;}
+    .price-grid{grid-template-columns:1fr;}
+    .price-card.featured{transform:none;}
+    .tst-columns{columns:1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>48-hour delivery</span><span>Unlimited revisions on select packages</span><span>Trusted by 453+ creators</span><span>700+ banners designed</span>
+    <span>48-hour delivery</span><span>Unlimited revisions on select packages</span><span>Trusted by 453+ creators</span><span>700+ banners designed</span>
+  </div>
+</div>
+
+<header id="site-header">
+  <div class="wrap">
+    <div class="navbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z"/></svg>
+        LinkedIn™<br>Elite Banner
+      </div>
+      <ul class="navlinks">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#pricing">Products</a></li>
+        <li><a href="#valueprops">Services</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#pricing" class="btn-dark">Get elite banner <span class="arrow">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="badge reveal"><span class="dot"></span>I design LinkedIn banners for the top 1%</div>
+    <h1 class="hero-h reveal">Your LinkedIn banner is <em>costing</em> you leads.</h1>
+    <p class="hero-sub reveal">Make it your 24/7 lead generator instead.</p>
+
+    <div class="avatarstack reveal">
+      <div class="avatars">
+        <div class="av av1">NO</div><div class="av av2">TL</div><div class="av av3">JH</div><div class="av av4">YK</div>
+      </div>
+      <div class="stat-line">
+        <span>Trusted by <b class="cnt" data-target="453">0</b>+ creators</span>
+        <span>Designed <b class="cnt" data-target="700">0</b>+ LinkedIn banners</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-row reveal">
+      <a href="#pricing" class="btn-dark">Get LinkedIn elite banner <span class="arrow">&#8599;</span></a>
+      <div class="checks">
+        <span><span class="checkicon">&#10003;</span>48-hour delivery</span>
+        <span><span class="checkicon">&#10003;</span>Starting at $93</span>
+        <span><span class="checkicon">&#10003;</span>Unlimited revisions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="valueprops" id="valueprops">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Still not sure? That's okay.</h2>
+      <p>Here's what you get when you work with me.</p>
+    </div>
+    <div class="vp-grid">
+      <div class="vp-card reveal">
+        <div class="vp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8h4M19 6v4"/></svg></div>
+        <h3>Stop scrollers</h3>
+        <p>Convert profile visitors into engaged leads with authority-signaling banner design.</p>
+      </div>
+      <div class="vp-card reveal">
+        <div class="vp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Increase conversion</h3>
+        <p>Turn visitors into clients using banners that communicate your unique value in seconds.</p>
+      </div>
+      <div class="vp-card reveal">
+        <div class="vp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.4L12 15.8 7.1 18l.9-5.4-4-3.9 5.5-.8L12 3z"/></svg></div>
+        <h3>Build credibility</h3>
+        <p>Use premium banner design to establish expertise and attract your ideal client.</p>
+      </div>
+      <div class="vp-card reveal">
+        <div class="vp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 12V4a2 2 0 114 0v7M12 11V6a2 2 0 114 0v6M12 20l-6-3.5c-1.5-.9-2-2.3-1.1-3.6.7-1 2-1.2 3-.6l2 1.2"/></svg></div>
+        <h3>Stand out</h3>
+        <p>Break through the noise with a strategically designed, competitor-beating banner.</p>
+      </div>
+      <div class="vp-card reveal">
+        <div class="vp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 6.6L21 9l-5 4.5 1.5 6.9L12 17l-5.5 3.4L8 13.5 3 9l6.4-.4L12 2z"/></svg></div>
+        <h3>Win ideal clients</h3>
+        <p>Create magnetic appeal for premium buyers and higher-value projects.</p>
+      </div>
+      <div class="vp-card reveal">
+        <div class="vp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h3>Fast-track design</h3>
+        <p>Get a high-converting banner fast, with unlimited revisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Build authority, fast</h2>
+      <p>Pick the perfect package for your LinkedIn profile.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="amount">$93</div>
+        <div class="tier">Profile starter</div>
+        <ul>
+          <li><span class="check">&#10003;</span>LinkedIn banner</li>
+          <li><span class="check">&#10003;</span>5x revisions</li>
+          <li><span class="check">&#10003;</span>48 hours delivery</li>
+        </ul>
+        <a href="#" class="price-btn">Get your elite designs <span class="arrow">&#8599;</span></a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="amount">$493</div>
+        <div class="tier">Complete presence</div>
+        <ul>
+          <li><span class="check">&#10003;</span>LinkedIn banner</li>
+          <li><span class="check">&#10003;</span>2x featured section</li>
+          <li><span class="check">&#10003;</span>3x services cards</li>
+          <li><span class="check">&#10003;</span>1x quote post template</li>
+          <li><span class="check">&#10003;</span>1x carousel template</li>
+          <li><span class="check">&#10003;</span>48 hours delivery</li>
+        </ul>
+        <a href="#" class="price-btn">Get your elite designs <span class="arrow">&#8599;</span></a>
+      </div>
+      <div class="price-card reveal">
+        <div class="amount">$193</div>
+        <div class="tier">Lead generator</div>
+        <ul>
+          <li><span class="check">&#10003;</span>LinkedIn banner</li>
+          <li><span class="check">&#10003;</span>2x featured section</li>
+          <li><span class="check">&#10003;</span>5x revisions</li>
+          <li><span class="check">&#10003;</span>48 hours delivery</li>
+        </ul>
+        <a href="#" class="price-btn">Get your elite designs <span class="arrow">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Trusted by top LinkedIn creators</h2>
+      <p>Hear from creators who worked with me.</p>
+    </div>
+    <div class="tst-columns">
+      <div class="tst-card reveal">
+        <div class="tst-top">
+          <div class="tst-av av1">NO</div>
+          <div>
+            <div class="tst-name">Nicole Ochoa · 2nd</div>
+            <div class="tst-role">Career strategist — guided 100+ corporate professionals into better roles</div>
+            <div class="tst-date">December 24, 2025 · Nicole was Zubia's client</div>
+          </div>
+        </div>
+        <p class="tst-quote">I worked with Zubia on a short design project. She was punctual, polite, and followed through on the agreed deliverables. She handled feedback professionally and provided revisions as requested.</p>
+      </div>
+      <div class="tst-card reveal">
+        <div class="tst-top">
+          <div class="tst-av av2">TL</div>
+          <div>
+            <div class="tst-name">Tereza Litsa · 2nd</div>
+            <div class="tst-role">Marketing &amp; LinkedIn strategist for brands and individuals</div>
+            <div class="tst-date">December 15, 2025 · Tereza was Zubia's client</div>
+          </div>
+        </div>
+        <p class="tst-quote">Zubia is an excellent designer, she really understood what I was looking for, I'll definitely hire her again!</p>
+      </div>
+      <div class="tst-card reveal">
+        <div class="tst-top">
+          <div class="tst-av av3">JH</div>
+          <div>
+            <div class="tst-name">Jens Dybdahl Holstebro · 2nd</div>
+            <div class="tst-role">CEO &amp; executive sales-driven GM, 5x revenue growth leader</div>
+            <div class="tst-date">December 13, 2025 · Jens was Zubia's client</div>
+          </div>
+        </div>
+        <p class="tst-quote">Working with Zubia was fantastic. She has the process down to a science and demonstrates integrity from the start — clear, responsive, and direct about what she needs to deliver great results. Well worth the $93 investment.</p>
+      </div>
+      <div class="tst-card reveal">
+        <div class="tst-top">
+          <div class="tst-av av4">BK</div>
+          <div>
+            <div class="tst-name">Becky Kowall · 2nd</div>
+            <div class="tst-role">Fractional CPO for PE-backed and high-growth companies</div>
+            <div class="tst-date">December 12, 2025 · Becky was Zubia's client</div>
+          </div>
+        </div>
+        <p class="tst-quote">A great experience from start to finish. She was incredibly easy to collaborate with, highly creative, and exceptionally talented. Her turnaround time was fast, and she welcomed feedback to refine and elevate the result.</p>
+      </div>
+      <div class="tst-card reveal">
+        <div class="tst-top">
+          <div class="tst-av av1">RM</div>
+          <div>
+            <div class="tst-name">Ralitsa Malcheva · 2nd</div>
+            <div class="tst-role">Business and life coach, founder &amp; strategic advisor</div>
+            <div class="tst-date">November 28, 2025 · Ralitsa was Zubia's client</div>
+          </div>
+        </div>
+        <p class="tst-quote">Zubia created a LinkedIn banner for me and I absolutely loved it. She not only created it under 24 hours, but she offered different styles and options. I definitely recommend her if you're after an outstanding banner!</p>
+      </div>
+      <div class="tst-card reveal">
+        <div class="tst-top">
+          <div class="tst-av av2">YK</div>
+          <div>
+            <div class="tst-name">Yusuf Khan · 2nd</div>
+            <div class="tst-role">Founder, AI systems for real-estate lead follow-up</div>
+            <div class="tst-date">June 13, 2025 · Yusuf was Zubia's client</div>
+          </div>
+        </div>
+        <p class="tst-quote">Delivered a fantastic and faultless banner in less than 24 hours. It was a seamless process, thanks to Zubia's brilliant communication and professional expertise. Highly recommend for a high-converting, optimised banner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>A sample of recent work</h2>
+      <p>Every banner is built around one goal: the profile visit that turns into a booked call.</p>
+    </div>
+  </div>
+  <div class="marquee" id="marquee">
+    <div class="p-card" style="background:linear-gradient(135deg,#4A3324,#241B15);"><div class="k">Real estate</div><div class="t">Property Growth Playbook</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#8A8340,#241B15);"><div class="k">Consulting</div><div class="t">Clarity, Alignment &amp; Growth</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#241B15,#4A2E2E);"><div class="k">Speaking</div><div class="t">Global Speaker &amp; Wellbeing Expert</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#2E2E2E,#000);"><div class="k">Executive search</div><div class="t">High-Stakes Hiring for Founders</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#3A4A6B,#20263A);"><div class="k">B2B ads</div><div class="t">LinkedIn Ads That Compound</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#6B3B54,#2E1A24);"><div class="k">Healthcare</div><div class="t">Global Medical Talent, Solved</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#3E5148,#1B241E);"><div class="k">Education</div><div class="t">Prevention Through Coaching</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#1B1E24,#000);"><div class="k">AI &amp; growth</div><div class="t">AI, LinkedIn, Business Growth</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#2C5A55,#16302C);"><div class="k">AI automation</div><div class="t">Systems That Handle Your Leads</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#4A3324,#241B15);"><div class="k">Real estate</div><div class="t">Property Growth Playbook</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#8A8340,#241B15);"><div class="k">Consulting</div><div class="t">Clarity, Alignment &amp; Growth</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#241B15,#4A2E2E);"><div class="k">Speaking</div><div class="t">Global Speaker &amp; Wellbeing Expert</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#2E2E2E,#000);"><div class="k">Executive search</div><div class="t">High-Stakes Hiring for Founders</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#3A4A6B,#20263A);"><div class="k">B2B ads</div><div class="t">LinkedIn Ads That Compound</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#6B3B54,#2E1A24);"><div class="k">Healthcare</div><div class="t">Global Medical Talent, Solved</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#3E5148,#1B241E);"><div class="k">Education</div><div class="t">Prevention Through Coaching</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#1B1E24,#000);"><div class="k">AI &amp; growth</div><div class="t">AI, LinkedIn, Business Growth</div></div>
+    <div class="p-card" style="background:linear-gradient(135deg,#2C5A55,#16302C);"><div class="k">AI automation</div><div class="t">Systems That Handle Your Leads</div></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>FAQs</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">How does the process work after I order? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Immediately after ordering, you'll receive a short questionnaire. Once you submit it, I begin your design and deliver the first draft within 48 hours.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What do you need from me to start designing? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Just fill out the simple style and branding questionnaire sent after purchase. No complicated briefs needed — I guide you through it.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How many revisions are included? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">The banner design package includes 5 revisions. The Lead Generator and Complete Presence packages include unlimited revisions until you're satisfied.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are designs optimized for mobile and desktop? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Yes. Every design is professionally crafted to look right on desktop, tablet, and mobile.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I don't like the first design? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">Revisions are included to fine-tune every detail. I don't stop until you're happy with the result.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How fast will I receive my designs? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">All orders are completed and delivered within 48 hours after you submit the questionnaire.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Who owns the final design? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">You do. Once delivered, you own full rights to use the designs anywhere — LinkedIn, website, social media, and more.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I need help uploading the designs? <span class="faq-plus">+</span></button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><p class="faq-a">I include a simple upload guide with every order. If you still need help, just message me.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="leadmagnet">
+  <div class="wrap">
+    <h2 class="reveal">Free guide revealing the 7 LinkedIn banner mistakes to avoid</h2>
+    <p class="reveal">Fix your LinkedIn banner before it costs you opportunities.</p>
+    <form class="lm-form reveal" id="lm-form">
+      <input type="email" placeholder="Email address" required>
+      <button type="submit">See the 7 mistakes</button>
+    </form>
+    <div class="lm-msg" id="lm-msg"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="brand" style="color:var(--cream);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z"/></svg>
+        LinkedIn™ Elite Banner
+      </div>
+      <ul class="footer-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#pricing">Products</a></li>
+        <li><a href="#valueprops">Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">&copy; 2026 LinkedIn Elite Banner. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        setTimeout(() => entry.target.classList.add('in'), i % 6 * 70);
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  const counters = document.querySelectorAll('.cnt');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const dur = 1100;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target);
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  counters.forEach(c => cio.observe(c));
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  const lmForm = document.getElementById('lm-form');
+  const lmMsg = document.getElementById('lm-msg');
+  lmForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = lmForm.querySelector('input').value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      lmMsg.textContent = 'Enter a valid email address.';
+      return;
+    }
+    lmMsg.textContent = 'Check your inbox — the guide is on its way.';
+    lmForm.querySelector('input').value = '';
+  });
+</script>
+
+</body>
+</html>
